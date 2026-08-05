@@ -1,0 +1,11 @@
+[
+  {
+    "naziv": "A+",
+    "opis": "Prejeta 15 minutna delovna energija (A+) [kWh]",
+    "oznaka": "A+",
+    "perioda": "15min",
+    "readingType": "1.8.0",
+    "tip": "A+",
+    "vrsta": "KOLICINA"
+  }
+]
