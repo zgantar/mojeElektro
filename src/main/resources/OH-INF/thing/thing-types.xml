@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<thing:thing-descriptions
+	bindingId="mojelektro"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:thing="https://openhab.org/schemas/thing-description/v1.0.0"
+	xsi:schemaLocation="https://openhab.org/schemas/thing-description/v1.0.0 https://openhab.org/schemas/thing-description-1.0.0.xsd">
+
+	<bridge-type id="account">
+		<label>MojElektro Account</label>
+		<description>API Connection to the Slovenian Smart Meter Portal (Moj
+			Elektro)</description>
+		<semantic-equipment-tag>WebService</semantic-equipment-tag>
+		<config-description>
+			<parameter name="accessToken" type="text" required="true">
+				<context>password</context>
+				<label>Access Token</label>
+				<description>API token from your Moj Elektro account profile page.</description>
+			</parameter>
+			<parameter name="baseUrl" type="text" required="false">
+				<label>API Base URL</label>
+				<description>Base URL of the MojElektro REST API. Defaults to the
+					production endpoint. Set to
+					https://api-test.informatika.si/mojelektro/v1 for the test
+					environment.</description>
+				<default>https://api.informatika.si/mojelektro/v1</default>
+				<advanced>true</advanced>
+			</parameter>
+		</config-description>
+	</bridge-type>
+
+	<thing-type id="meteringPoint">
+		<supported-bridge-type-refs>
+			<bridge-type-ref id="account" />
+		</supported-bridge-type-refs>
+		<label>Metering Point</label>
+		<description>Electricity metering point (Merilno mesto) from Moj
+			Elektro.</description>
+		<category>Energy</category>
+		<semantic-equipment-tag>ElectricMeter</semantic-equipment-tag>
+		<channel-groups>
+			<channel-group id="meteringPointChannels"
+				typeId="meteringPointGroup" />
+		</channel-groups>
+		<config-description>
+			<parameter name="gsrn" type="text" required="true">
+				<label>GSRN</label>
+				<description>The GSRN identifier of the metering point.</description>
+			</parameter>
+			<parameter name="fetchStartDate" type="text"
+				required="false">
+				<label>Fetch Start Date</label>
+				<description>Start date for a one-off historical data fetch (format:
+					YYYY-MM-DD). Set together with Fetch End Date.</description>
+				<advanced>true</advanced>
+			</parameter>
+			<parameter name="fetchEndDate" type="text" required="false">
+				<label>Fetch End Date</label>
+				<description>End date for a one-off historical data fetch (format:
+					YYYY-MM-DD). Set together with Fetch Start Date.</description>
+				<advanced>true</advanced>
+			</parameter>
+			<parameter name="fetchTime" type="text" required="false">
+				<label>Daily Fetch Time</label>
+				<description>Time of day to pull data in HH:mm format (default
+					02:00).</description>
+				<default>02:00</default>
+			</parameter>
+		</config-description>
+	</thing-type>
+
+	<channel-group-type id="meteringPointGroup">
+		<label>Metering Point Channels</label>
+		<channels>
+			<channel id="readingTime" typeId="readingTime">
+				<label>Reading Time</label>
+			</channel>
+			<channel id="aplus" typeId="energy">
+				<label>A+ Energy</label>
+				<description>Received 15-min active energy (A+), kWh</description>
+			</channel>
+			<channel id="aminus" typeId="energy">
+				<label>A- Energy</label>
+				<description>Delivered 15-min active energy (A-), kWh</description>
+			</channel>
+			<channel id="rplus" typeId="reactive_energy">
+				<label>R+ Energy</label>
+				<description>Received 15-min reactive energy (R+), kvarh</description>
+			</channel>
+			<channel id="rminus" typeId="reactive_energy">
+				<label>R- Energy</label>
+				<description>Delivered 15-min reactive energy (R-), kvarh</description>
+			</channel>
+			<channel id="pplus" typeId="power">
+				<label>P+ Power</label>
+				<description>Received 15-min active power (P+), kW</description>
+			</channel>
+			<channel id="pminus" typeId="power">
+				<label>P- Power</label>
+				<description>Delivered 15-min active power (P-), kW</description>
+			</channel>
+			<channel id="qplus" typeId="power_var">
+				<label>Q+ Power</label>
+				<description>Received 15-min reactive power (Q+), kVAr</description>
+			</channel>
+			<channel id="qminus" typeId="power_var">
+				<label>Q- Power</label>
+				<description>Delivered 15-min reactive power (Q-), kVAr</description>
+			</channel>
+			<channel id="aplus_t0" typeId="energy">
+				<label>A+ Energy ET</label>
+				<description>Daily cumulative A+ ET (T0), kWh</description>
+			</channel>
+			<channel id="aplus_t1" typeId="energy">
+				<label>A+ Energy VT</label>
+				<description>Daily cumulative A+ VT (T1), kWh</description>
+			</channel>
+			<channel id="aplus_t2" typeId="energy">
+				<label>A+ Energy MT</label>
+				<description>Daily cumulative A+ MT (T2), kWh</description>
+			</channel>
+			<channel id="aminus_t0" typeId="energy">
+				<label>A- Energy ET</label>
+				<description>Daily cumulative A- ET (T0), kWh</description>
+			</channel>
+			<channel id="aminus_t1" typeId="energy">
+				<label>A- Energy VT</label>
+				<description>Daily cumulative A- VT (T1), kWh</description>
+			</channel>
+			<channel id="aminus_t2" typeId="energy">
+				<label>A- Energy MT</label>
+				<description>Daily cumulative A- MT (T2), kWh</description>
+			</channel>
+			<channel id="rplus_t0" typeId="reactive_energy">
+				<label>R+ Energy ET</label>
+				<description>Daily cumulative R+ ET (T0), kvarh</description>
+			</channel>
+			<channel id="rplus_t1" typeId="reactive_energy">
+				<label>R+ Energy VT</label>
+				<description>Daily cumulative R+ VT (T1), kvarh</description>
+			</channel>
+			<channel id="rplus_t2" typeId="reactive_energy">
+				<label>R+ Energy MT</label>
+				<description>Daily cumulative R+ MT (T2), kvarh</description>
+			</channel>
+			<channel id="rminus_t0" typeId="reactive_energy">
+				<label>R- Energy ET</label>
+				<description>Daily cumulative R- ET (T0), kvarh</description>
+			</channel>
+			<channel id="rminus_t1" typeId="reactive_energy">
+				<label>R- Energy VT</label>
+				<description>Daily cumulative R- VT (T1), kvarh</description>
+			</channel>
+			<channel id="rminus_t2" typeId="reactive_energy">
+				<label>R- Energy MT</label>
+				<description>Daily cumulative R- MT (T2), kvarh</description>
+			</channel>
+		</channels>
+	</channel-group-type>
+
+	<channel-type id="readingTime">
+		<item-type>DateTime</item-type>
+		<label>Reading Time</label>
+		<category>Time</category>
+		<tags>
+			<tag>Status</tag>
+			<tag>Timestamp</tag>
+		</tags>
+		<state readOnly="true" />
+	</channel-type>
+
+	<channel-type id="energy">
+		<item-type>Number:Energy</item-type>
+		<label>Energy</label>
+		<category>Energy</category>
+		<tags>
+			<tag>Measurement</tag>
+			<tag>Energy</tag>
+		</tags>
+		<state readOnly="true" pattern="%.2f kWh" />
+	</channel-type>
+
+	<channel-type id="power">
+		<item-type>Number:Power</item-type>
+		<label>Active Power</label>
+		<category>Energy</category>
+		<tags>
+			<tag>Measurement</tag>
+			<tag>Power</tag>
+		</tags>
+		<state readOnly="true" pattern="%.3f kW" />
+	</channel-type>
+
+	<channel-type id="power_var">
+		<item-type>Number:Power</item-type>
+		<label>Reactive Power</label>
+		<category>Energy</category>
+		<tags>
+			<tag>Measurement</tag>
+			<tag>Power</tag>
+		</tags>
+		<state readOnly="true" pattern="%.3f kvar" />
+	</channel-type>
+
+	<channel-type id="reactive_energy">
+		<item-type>Number:Energy</item-type>
+		<label>Reactive Energy</label>
+		<category>Energy</category>
+		<tags>
+			<tag>Measurement</tag>
+			<tag>Energy</tag>
+		</tags>
+		<state readOnly="true" pattern="%.2f kvarh" />
+	</channel-type>
+
+</thing:thing-descriptions>

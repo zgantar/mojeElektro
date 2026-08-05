@@ -1,0 +1,10 @@
+/target/
+/.classpath
+/.project
+/.settings/
+/.vscode/
+*.jar
+!src/**/*.jar
+compile_output.txt
+openhab-core-main/
+openhab-claude/

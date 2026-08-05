@@ -1,0 +1,37 @@
+# Notices for MojElektro Binding
+
+This content is produced and maintained by the openHAB project.
+
+## Trademarks
+
+All trademarks referenced herein are properties of their respective owners.
+
+## Third-party Content
+
+### Gson
+
+- License: Apache License 2.0
+- Project: https://github.com/google/gson
+- Source: Maven Central (`com.google.code.gson:gson`)
+- Note: Declared as `provided`; supplied by the openHAB runtime at execution time.
+
+### Eclipse Jetty Client
+
+- License: Apache License 2.0 / Eclipse Public License 1.0 (dual-licensed)
+- Project: https://eclipse.org/jetty/
+- Source: Maven Central (`org.eclipse.jetty:jetty-client`)
+- Note: Declared as `provided`; supplied by the openHAB runtime at execution time.
+
+### OSGi Framework and Declarative Services
+
+- License: Apache License 2.0
+- Project: https://docs.osgi.org/
+- Artifacts: `org.osgi.framework`, `org.osgi.service.component`, `org.osgi.service.component.annotations`
+- Note: Declared as `provided`; supplied by the openHAB/OSGi runtime at execution time.
+
+### Eclipse Jetty Client
+
+- License: Apache License 2.0 / Eclipse Public License 1.0 (dual-licensed components)
+- Project: https://eclipse.org/jetty/
+- Source: Maven Central (`org.eclipse.jetty:jetty-client`)
+- Note: Declared as `provided`; supplied by the openHAB runtime at execution time.
